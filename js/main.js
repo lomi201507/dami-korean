@@ -6,6 +6,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initHeader();
+  initPageRouter();
   initMobileMenu();
   initAboutVideo();
   renderProfileCards();
@@ -25,40 +26,119 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
-   1. 헤더 스크롤 & 활성 메뉴 트래킹
+   1. 헤더 스크롤 스타일 & 5개 핵심 페이지 라우터
    ========================================================================== */
 function initHeader() {
   const header = document.getElementById('mainHeader');
-  const navLinks = document.querySelectorAll('.nav-link');
-  const sections = document.querySelectorAll('section[id]');
+  if (!header) return;
 
   window.addEventListener('scroll', () => {
-    // 50px 이상 스크롤 시 헤더 그림자/배경 강조
     if (window.scrollY > 40) {
       header.classList.add('scrolled');
     } else {
       header.classList.remove('scrolled');
     }
-
-    // 스크롤 위치에 따라 메뉴 active 상태 업데이트
-    let currentId = '';
-    const scrollPos = window.scrollY + 120;
-
-    sections.forEach(sec => {
-      const top = sec.offsetTop;
-      const height = sec.offsetHeight;
-      if (scrollPos >= top && scrollPos < top + height) {
-        currentId = sec.getAttribute('id');
-      }
-    });
-
-    navLinks.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === `#${currentId}`) {
-        link.classList.add('active');
-      }
-    });
   }, { passive: true });
+}
+
+function initPageRouter() {
+  const pageViews = document.querySelectorAll('.page-view');
+  if (pageViews.length === 0) return;
+
+  const sectionToPage = {
+    'home': 'page-home',
+    'todays-korean': 'page-home',
+    'about': 'page-home',
+    'webapps': 'page-play',
+    'storybook': 'page-play',
+    'philosophy': 'page-learn',
+    'learn': 'page-learn',
+    'chunks': 'page-learn',
+    'discourse': 'page-learn',
+    'ai-korean': 'page-learn',
+    'reviews': 'page-reviews',
+    'books': 'page-reviews',
+    'contact': 'page-contact'
+  };
+
+  const pageTopSections = new Set(['home', 'webapps', 'philosophy', 'reviews', 'contact']);
+  let currentPageId = 'page-home';
+
+  function syncNavActive() {
+    document.querySelectorAll('.nav-link[data-page-tab]').forEach(link => {
+      if (link.getAttribute('data-page-tab') === currentPageId) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+  }
+
+  function switchToPage(pageId, targetSectionId, instantScroll = false) {
+    if (!document.getElementById(pageId)) return;
+    currentPageId = pageId;
+
+    pageViews.forEach(view => {
+      view.classList.toggle('active-page', view.id === pageId);
+    });
+
+    syncNavActive();
+
+    if (targetSectionId && !pageTopSections.has(targetSectionId)) {
+      const targetEl = document.getElementById(targetSectionId);
+      if (targetEl) {
+        setTimeout(() => {
+          targetEl.scrollIntoView({ behavior: instantScroll ? 'auto' : 'smooth', block: 'start' });
+        }, 40);
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, behavior: instantScroll ? 'auto' : 'smooth' });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
+      const secId = href.slice(1);
+      const targetPage = anchor.getAttribute('data-page-tab') || sectionToPage[secId];
+      if (targetPage) {
+        e.preventDefault();
+        switchToPage(targetPage, secId);
+        if (history.replaceState) {
+          history.replaceState(null, '', href);
+        }
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-goto-page]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetPage = btn.getAttribute('data-goto-page');
+      switchToPage(targetPage, null);
+      if (history.replaceState) {
+        const defaultHash = {
+          'page-home': '#home',
+          'page-play': '#webapps',
+          'page-learn': '#learn',
+          'page-reviews': '#reviews',
+          'page-contact': '#contact'
+        }[targetPage];
+        if (defaultHash) history.replaceState(null, '', defaultHash);
+      }
+    });
+  });
+
+  const applyHash = (instant) => {
+    if (!window.location.hash) return;
+    const secId = window.location.hash.slice(1);
+    if (sectionToPage[secId]) {
+      switchToPage(sectionToPage[secId], secId, instant);
+    }
+  };
+
+  applyHash(true);
+  window.addEventListener('hashchange', () => applyHash(false));
 }
 
 /* ==========================================================================

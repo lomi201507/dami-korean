@@ -3004,6 +3004,113 @@ button {
   }
 }
 
+/* ==========================================================================
+   18. MULTI-PAGE VIEW TRANSITION & PAGER (5 CORE PAGES)
+   ========================================================================== */
+.page-view {
+  display: none;
+  animation: pageFadeIn 0.35s ease;
+}
+
+.page-view.active-page {
+  display: block;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-view:not(#page-home) {
+  padding-top: 76px;
+  min-height: calc(100vh - 180px);
+}
+
+.page-pager-wrap {
+  padding: 28px 0 56px;
+  background: transparent;
+}
+
+.page-pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1px solid rgba(30, 41, 59, 0.08);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  flex-wrap: wrap;
+}
+
+.page-pager-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.page-pager-btn.prev {
+  background: #F1F5F9;
+  color: #334155;
+}
+
+.page-pager-btn.prev:hover {
+  background: #E2E8F0;
+  transform: translateX(-2px);
+}
+
+.page-pager-btn.next {
+  background: linear-gradient(135deg, #FF6B57 0%, #FF8A75 100%);
+  color: #FFFFFF;
+  margin-left: auto;
+  box-shadow: 0 6px 16px rgba(255, 107, 87, 0.25);
+}
+
+.page-pager-btn.next:hover {
+  transform: translateX(2px);
+  box-shadow: 0 8px 20px rgba(255, 107, 87, 0.35);
+}
+
+.page-pager-indicator {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #64748B;
+}
+
+@media (max-width: 768px) {
+  .page-pager {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .page-pager-indicator {
+    width: 100%;
+    text-align: center;
+    order: -1;
+  }
+
+  .page-pager-btn {
+    flex: 1;
+    justify-content: center;
+    font-size: 0.88rem;
+    padding: 11px 14px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -3018,18 +3125,12 @@ button {
         <span class="logo-sub">가장 쉬운 한국어</span>
       </a>
 
-      <nav class="nav-menu" id="navMenu" aria-label="메인 내비게이션">
-        <a href="#home" class="nav-link active">Home</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#webapps" class="nav-link">Interactive Lab</a>
-        <a href="#philosophy" class="nav-link">Philosophy</a>
-        <a href="#learn" class="nav-link">Learn Korean</a>
-        <a href="#chunks" class="nav-link">Chunks</a>
-        <a href="#storybook" class="nav-link">웹툰 (Webtoon)</a>
-        <a href="#reviews" class="nav-link">Reviews & Letters</a>
-        <a href="#ai-korean" class="nav-link">AI × Korean</a>
-        <a href="#books" class="nav-link">Books</a>
-        <a href="#contact" class="nav-link">Contact</a>
+            <nav class="nav-menu" id="navMenu" aria-label="메인 내비게이션">
+        <a href="#home" class="nav-link active" data-page-tab="page-home">🏠 Home</a>
+        <a href="#webapps" class="nav-link" data-page-tab="page-play">🎮 체험관 & 웹툰</a>
+        <a href="#learn" class="nav-link" data-page-tab="page-learn">📚 커리큘럼</a>
+        <a href="#reviews" class="nav-link" data-page-tab="page-reviews">💌 후기 & 저서</a>
+        <a href="#contact" class="nav-link" data-page-tab="page-contact">✉️ 수강 문의</a>
       </nav>
 
       <button class="nav-toggle" id="navToggle" aria-label="모바일 메뉴 열기/닫기" aria-expanded="false">
@@ -3042,10 +3143,9 @@ button {
 
   <main id="mainContent">
 
-    <!-- =========================================================================
-         2. HERO SECTION (PRD [6. HERO SECTION])
-         ========================================================================= -->
-    <section class="hero" id="home">
+    <!-- PAGE 1: HOME -->
+    <div class="page-view active-page" id="page-home">
+      <section class="hero" id="home">
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="hero-badge">
@@ -3118,11 +3218,7 @@ button {
         </div>
       </div>
     </section>
-
-    <!-- =========================================================================
-         3. TODAY'S KOREAN (PRD [20. TODAY'S KOREAN])
-         ========================================================================= -->
-    <section class="todays-korean-section" id="todays-korean">
+      <section class="todays-korean-section" id="todays-korean">
       <div class="container">
         <div class="todays-korean-card">
           <div class="tk-header">
@@ -3155,11 +3251,7 @@ button {
         </div>
       </div>
     </section>
-
-    <!-- =========================================================================
-         4. ABOUT SECTION (PRD [7. ABOUT SECTION])
-         ========================================================================= -->
-    <section class="about-section" id="about">
+      <section class="about-section" id="about">
       <div class="container">
         <div class="section-header text-center">
           <span class="section-tag">About Korean educator Dami</span>
@@ -3195,11 +3287,19 @@ button {
         </div>
       </div>
     </section>
+      <div class="page-pager-wrap">
+        <div class="container">
+          <div class="page-pager">
+            <span class="page-pager-indicator">1 / 5 · Home</span>
+            <button type="button" class="page-pager-btn next" data-goto-page="page-play">다음 페이지: 🎮 체험관 & 웹툰 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
-    <!-- =========================================================================
-         5. DAMI INTERACTIVE LAB (김다미 선생님의 한국어 웹 앱 쇼케이스)
-         ========================================================================= -->
-    <section class="webapps-section" id="webapps">
+    <!-- PAGE 2: INTERACTIVE LAB & WEBTOON -->
+    <div class="page-view" id="page-play">
+      <section class="webapps-section" id="webapps">
       <div class="container">
         <div class="section-header text-center">
           <span class="section-tag">DAMI Interactive Lab · 실전 에듀테크</span>
@@ -3215,11 +3315,36 @@ button {
         </div>
       </div>
     </section>
+      <section class="storybook-section" id="storybook">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Interactive Korean Webtoon</span>
+          <h2 class="section-title">다미의 한국어 웹툰 (Webtoon Series)</h2>
+          <p class="section-desc">
+            웹툰으로 재미있게 읽고, 단서를 찾아 함께 추리하는 실전 한국어 시리즈입니다.<br>
+            웹툰을 클릭하시면 만화 원본, 인터랙티브 추리 퀴즈, 핵심 어휘와 문법을 함께 공부하실 수 있습니다.
+          </p>
+        </div>
 
-    <!-- =========================================================================
-         6. TEACHING PHILOSOPHY (PRD [8. TEACHING PHILOSOPHY])
-         ========================================================================= -->
-    <section class="philosophy-section" id="philosophy">
+        <div class="storybook-grid" id="storybookGrid">
+          <!-- Rendered dynamically by main.js from DAMI_DATA.storybooks -->
+        </div>
+      </div>
+    </section>
+      <div class="page-pager-wrap">
+        <div class="container">
+          <div class="page-pager">
+            <button type="button" class="page-pager-btn prev" data-goto-page="page-home">← 이전: 🏠 Home</button>
+            <span class="page-pager-indicator">2 / 5 · 체험관 & 웹툰</span>
+            <button type="button" class="page-pager-btn next" data-goto-page="page-learn">다음 페이지: 📚 커리큘럼 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 3: CURRICULUM & AI -->
+    <div class="page-view" id="page-learn">
+      <section class="philosophy-section" id="philosophy">
       <div class="container">
         <div class="section-header text-center">
           <span class="section-tag">Teaching Philosophy</span>
@@ -3234,11 +3359,7 @@ button {
         </div>
       </div>
     </section>
-
-    <!-- =========================================================================
-         6. LEARN KOREAN CATEGORIES (PRD [9. LEARN KOREAN])
-         ========================================================================= -->
-    <section class="learn-section" id="learn">
+      <section class="learn-section" id="learn">
       <div class="container">
         <div class="section-header text-center">
           <span class="section-tag">Curriculum & Areas</span>
@@ -3254,11 +3375,7 @@ button {
         </div>
       </div>
     </section>
-
-    <!-- =========================================================================
-         7. KOREAN CHUNKS (PRD [12. KOREAN CHUNKS])
-         ========================================================================= -->
-    <section class="chunks-section" id="chunks">
+      <section class="chunks-section" id="chunks">
       <div class="container">
         <div class="section-header text-center">
           <span class="section-tag">Natural Fluency</span>
@@ -3273,11 +3390,7 @@ button {
         </div>
       </div>
     </section>
-
-    <!-- =========================================================================
-         8. REAL KOREAN DISCOURSE (PRD [13. REAL KOREAN DISCOURSE])
-         ========================================================================= -->
-    <section class="discourse-section" id="discourse">
+      <section class="discourse-section" id="discourse">
       <div class="container">
         <div class="section-header text-center">
           <span class="section-tag">Real Conversation</span>
@@ -3292,11 +3405,40 @@ button {
         </div>
       </div>
     </section>
+      <section class="ai-section" id="ai-korean">
+      <div class="container">
+        <div class="ai-intro-card">
+          <div class="ai-intro-content">
+            <span class="section-tag">Innovation & Human</span>
+            <h2 class="ai-intro-title">AI와 함께 더 쉬운 한국어를 연구합니다.</h2>
+            <p class="ai-intro-main">
+              "AI는 교사를 대신하는 것이 아니라, 더 좋은 설명과 더 좋은 학습 경험을 만들 수 있도록 도와주는 도구입니다."
+            </p>
+            <p class="ai-intro-sub">
+              김다미 선생님은 생성형 AI를 적극적으로 활용하여 학습자 수준에 딱 맞춘 쉽고 친절한 교육 자료를 연구하고 개발하는 AI 기반 한국어교육 전문가로 성장하고 있습니다.
+            </p>
+          </div>
+        </div>
 
-    <!-- =========================================================================
-         9. STUDENT REVIEWS & ROLLING PAPERS (실제 학생 손글씨 롤링페이퍼 & 후기)
-         ========================================================================= -->
-    <section class="reviews-section" id="reviews">
+        <div class="ai-areas-grid" id="aiAreasGrid">
+          <!-- Rendered dynamically by main.js from DAMI_DATA.aiEducation.areas -->
+        </div>
+      </div>
+    </section>
+      <div class="page-pager-wrap">
+        <div class="container">
+          <div class="page-pager">
+            <button type="button" class="page-pager-btn prev" data-goto-page="page-play">← 이전: 🎮 체험관 & 웹툰</button>
+            <span class="page-pager-indicator">3 / 5 · 커리큘럼</span>
+            <button type="button" class="page-pager-btn next" data-goto-page="page-reviews">다음 페이지: 💌 후기 & 저서 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 4: REVIEWS & BOOKS -->
+    <div class="page-view" id="page-reviews">
+      <section class="reviews-section" id="reviews">
       <div class="container">
         <div class="section-header text-center">
           <span class="section-tag">Real Handwritten Letters & Reviews</span>
@@ -3327,55 +3469,7 @@ button {
         </div>
       </div>
     </section>
-
-    <!-- =========================================================================
-         10. AI × KOREAN EDUCATION (PRD [18. AI × KOREAN EDUCATION])
-         ========================================================================= -->
-    <section class="ai-section" id="ai-korean">
-      <div class="container">
-        <div class="ai-intro-card">
-          <div class="ai-intro-content">
-            <span class="section-tag">Innovation & Human</span>
-            <h2 class="ai-intro-title">AI와 함께 더 쉬운 한국어를 연구합니다.</h2>
-            <p class="ai-intro-main">
-              "AI는 교사를 대신하는 것이 아니라, 더 좋은 설명과 더 좋은 학습 경험을 만들 수 있도록 도와주는 도구입니다."
-            </p>
-            <p class="ai-intro-sub">
-              김다미 선생님은 생성형 AI를 적극적으로 활용하여 학습자 수준에 딱 맞춘 쉽고 친절한 교육 자료를 연구하고 개발하는 AI 기반 한국어교육 전문가로 성장하고 있습니다.
-            </p>
-          </div>
-        </div>
-
-        <div class="ai-areas-grid" id="aiAreasGrid">
-          <!-- Rendered dynamically by main.js from DAMI_DATA.aiEducation.areas -->
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         11. DAMI KOREAN WEBTOON (한국어 웹툰 시리즈)
-         ========================================================================= -->
-    <section class="storybook-section" id="storybook">
-      <div class="container">
-        <div class="section-header text-center">
-          <span class="section-tag">Interactive Korean Webtoon</span>
-          <h2 class="section-title">다미의 한국어 웹툰 (Webtoon Series)</h2>
-          <p class="section-desc">
-            웹툰으로 재미있게 읽고, 단서를 찾아 함께 추리하는 실전 한국어 시리즈입니다.<br>
-            웹툰을 클릭하시면 만화 원본, 인터랙티브 추리 퀴즈, 핵심 어휘와 문법을 함께 공부하실 수 있습니다.
-          </p>
-        </div>
-
-        <div class="storybook-grid" id="storybookGrid">
-          <!-- Rendered dynamically by main.js from DAMI_DATA.storybooks -->
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         13. DAMI KOREAN BOOKS (PRD [19. KOREAN BOOKS])
-         ========================================================================= -->
-    <section class="books-section" id="books">
+      <section class="books-section" id="books">
       <div class="container">
         <div class="section-header text-center">
           <span class="section-tag">DAMI Korean Books</span>
@@ -3390,11 +3484,20 @@ button {
         </div>
       </div>
     </section>
+      <div class="page-pager-wrap">
+        <div class="container">
+          <div class="page-pager">
+            <button type="button" class="page-pager-btn prev" data-goto-page="page-learn">← 이전: 📚 커리큘럼</button>
+            <span class="page-pager-indicator">4 / 5 · 후기 & 저서</span>
+            <button type="button" class="page-pager-btn next" data-goto-page="page-contact">다음 페이지: ✉️ 수강 문의 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
-    <!-- =========================================================================
-         12. CONTACT SECTION (PRD [5. & 26. RULES])
-         ========================================================================= -->
-    <section class="contact-section" id="contact">
+    <!-- PAGE 5: CONTACT -->
+    <div class="page-view" id="page-contact">
+      <section class="contact-section" id="contact">
       <div class="container">
         <div class="contact-card">
           <div class="contact-header text-center">
@@ -3448,7 +3551,16 @@ button {
         </div>
       </div>
     </section>
-
+      <div class="page-pager-wrap">
+        <div class="container">
+          <div class="page-pager">
+            <button type="button" class="page-pager-btn prev" data-goto-page="page-reviews">← 이전: 💌 후기 & 저서</button>
+            <span class="page-pager-indicator">5 / 5 · 수강 문의</span>
+            <button type="button" class="page-pager-btn next" data-goto-page="page-home">🏠 처음으로 돌아가기 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
   <!-- =========================================================================
@@ -4351,6 +4463,7 @@ B: 그럼요! 지금 잠깐 시간 있으니 같이 확인해 봐요.",
 
 document.addEventListener('DOMContentLoaded', () => {
   initHeader();
+  initPageRouter();
   initMobileMenu();
   initAboutVideo();
   renderProfileCards();
@@ -4370,40 +4483,119 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
-   1. 헤더 스크롤 & 활성 메뉴 트래킹
+   1. 헤더 스크롤 스타일 & 5개 핵심 페이지 라우터
    ========================================================================== */
 function initHeader() {
   const header = document.getElementById('mainHeader');
-  const navLinks = document.querySelectorAll('.nav-link');
-  const sections = document.querySelectorAll('section[id]');
+  if (!header) return;
 
   window.addEventListener('scroll', () => {
-    // 50px 이상 스크롤 시 헤더 그림자/배경 강조
     if (window.scrollY > 40) {
       header.classList.add('scrolled');
     } else {
       header.classList.remove('scrolled');
     }
-
-    // 스크롤 위치에 따라 메뉴 active 상태 업데이트
-    let currentId = '';
-    const scrollPos = window.scrollY + 120;
-
-    sections.forEach(sec => {
-      const top = sec.offsetTop;
-      const height = sec.offsetHeight;
-      if (scrollPos >= top && scrollPos < top + height) {
-        currentId = sec.getAttribute('id');
-      }
-    });
-
-    navLinks.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === `#${currentId}`) {
-        link.classList.add('active');
-      }
-    });
   }, { passive: true });
+}
+
+function initPageRouter() {
+  const pageViews = document.querySelectorAll('.page-view');
+  if (pageViews.length === 0) return;
+
+  const sectionToPage = {
+    'home': 'page-home',
+    'todays-korean': 'page-home',
+    'about': 'page-home',
+    'webapps': 'page-play',
+    'storybook': 'page-play',
+    'philosophy': 'page-learn',
+    'learn': 'page-learn',
+    'chunks': 'page-learn',
+    'discourse': 'page-learn',
+    'ai-korean': 'page-learn',
+    'reviews': 'page-reviews',
+    'books': 'page-reviews',
+    'contact': 'page-contact'
+  };
+
+  const pageTopSections = new Set(['home', 'webapps', 'philosophy', 'reviews', 'contact']);
+  let currentPageId = 'page-home';
+
+  function syncNavActive() {
+    document.querySelectorAll('.nav-link[data-page-tab]').forEach(link => {
+      if (link.getAttribute('data-page-tab') === currentPageId) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+  }
+
+  function switchToPage(pageId, targetSectionId, instantScroll = false) {
+    if (!document.getElementById(pageId)) return;
+    currentPageId = pageId;
+
+    pageViews.forEach(view => {
+      view.classList.toggle('active-page', view.id === pageId);
+    });
+
+    syncNavActive();
+
+    if (targetSectionId && !pageTopSections.has(targetSectionId)) {
+      const targetEl = document.getElementById(targetSectionId);
+      if (targetEl) {
+        setTimeout(() => {
+          targetEl.scrollIntoView({ behavior: instantScroll ? 'auto' : 'smooth', block: 'start' });
+        }, 40);
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, behavior: instantScroll ? 'auto' : 'smooth' });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
+      const secId = href.slice(1);
+      const targetPage = anchor.getAttribute('data-page-tab') || sectionToPage[secId];
+      if (targetPage) {
+        e.preventDefault();
+        switchToPage(targetPage, secId);
+        if (history.replaceState) {
+          history.replaceState(null, '', href);
+        }
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-goto-page]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetPage = btn.getAttribute('data-goto-page');
+      switchToPage(targetPage, null);
+      if (history.replaceState) {
+        const defaultHash = {
+          'page-home': '#home',
+          'page-play': '#webapps',
+          'page-learn': '#learn',
+          'page-reviews': '#reviews',
+          'page-contact': '#contact'
+        }[targetPage];
+        if (defaultHash) history.replaceState(null, '', defaultHash);
+      }
+    });
+  });
+
+  const applyHash = (instant) => {
+    if (!window.location.hash) return;
+    const secId = window.location.hash.slice(1);
+    if (sectionToPage[secId]) {
+      switchToPage(sectionToPage[secId], secId, instant);
+    }
+  };
+
+  applyHash(true);
+  window.addEventListener('hashchange', () => applyHash(false));
 }
 
 /* ==========================================================================
