@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderStorybooks();
   renderWebApps();
   renderBooks();
+  initListeningStudio();
   initModal();
   initContactForm();
 });
@@ -55,6 +56,7 @@ function initPageRouter() {
     'learn': 'page-learn',
     'chunks': 'page-learn',
     'discourse': 'page-learn',
+    'listening-lab': 'page-learn',
     'ai-korean': 'page-learn',
     'reviews': 'page-reviews',
     'books': 'page-reviews',
@@ -1005,5 +1007,326 @@ function initAboutVideo() {
     }
     soundBtn.setAttribute('title', video.muted ? '소리 켜기' : '소리 끄기');
   });
+}
+
+/* ==========================================================================
+   16. 5급 듣기 교안 인터랙티브 스튜디오 (Listening Studio)
+   ========================================================================== */
+function initListeningStudio() {
+  const openBtn = document.getElementById('openListeningStudioBtn');
+  const modal = document.getElementById('listeningModal');
+  const closeBtn = document.getElementById('listeningCloseBtn');
+
+  if (!openBtn || !modal) return;
+
+  openBtn.addEventListener('click', () => {
+    openListeningModal();
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeListeningModal);
+  }
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeListeningModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) {
+      closeListeningModal();
+    }
+  });
+}
+
+function closeListeningModal() {
+  const modal = document.getElementById('listeningModal');
+  const audio = document.getElementById('listeningAudioPlayer');
+  if (audio) {
+    audio.pause();
+  }
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+function openListeningModal() {
+  const modal = document.getElementById('listeningModal');
+  const modalBody = document.getElementById('listeningModalBody');
+  const lesson = DAMI_DATA.listeningLesson;
+  if (!modal || !modalBody || !lesson) return;
+
+  // 셔플된 뜻 목록 생성 (어휘 매칭용)
+  const shuffledMeanings = [...lesson.vocab].sort((a, b) => a.meaning.localeCompare(b.meaning, 'ko'));
+
+  modalBody.innerHTML = `
+    <div class="ls-modal-header">
+      <div class="ls-showcase-badges">
+        <span class="ls-badge ls-badge-coral">🎧 ${lesson.duration} 대담 오디오</span>
+        <span class="ls-badge ls-badge-navy">${lesson.badge}</span>
+      </div>
+      <h2 class="ls-modal-title">${lesson.title}</h2>
+      <p class="ls-modal-subtitle">${lesson.subtitle}</p>
+    </div>
+
+    <!-- 상단 고정 오디오 플레이어 + 배속 조절 -->
+    <div class="ls-sticky-audio">
+      <div class="ls-audio-top">
+        <span class="ls-audio-label">🎙️ 교양 대담 듣기 (A · B 원어민 대화)</span>
+        <div class="ls-speed-controls" aria-label="재생 속도 조절">
+          <button type="button" class="ls-speed-btn" data-rate="0.8">0.8x 천천히</button>
+          <button type="button" class="ls-speed-btn active" data-rate="1.0">1.0x 보통</button>
+          <button type="button" class="ls-speed-btn" data-rate="1.2">1.2x 빠르게</button>
+        </div>
+      </div>
+      <audio id="listeningAudioPlayer" controls preload="metadata" src="${lesson.audioSrc}" class="ls-audio-el">
+        브라우저가 오디오 재생을 지원하지 않습니다.
+      </audio>
+    </div>
+
+    <!-- 4개 학습 탭 -->
+    <div class="ls-tabs" role="tablist">
+      <button type="button" class="ls-tab-btn active" data-ls-tab="lsTabVocab">① 어휘 워밍업</button>
+      <button type="button" class="ls-tab-btn" data-ls-tab="lsTabQuiz">② 듣기 &amp; 담화 추론</button>
+      <button type="button" class="ls-tab-btn" data-ls-tab="lsTabTranscript">③ 전체 대본 &amp; 표현</button>
+      <button type="button" class="ls-tab-btn" data-ls-tab="lsTabPedagogy">④ 수업 설계 &amp; PDF</button>
+    </div>
+
+    <!-- TAB 1: 어휘 워밍업 -->
+    <div class="ls-tab-panel active" id="lsTabVocab">
+      <div class="ls-panel-head">
+        <div>
+          <h3 class="ls-panel-title">핵심 어휘 연결하기 (7문항)</h3>
+          <p class="ls-panel-desc">왼쪽 <strong>단어</strong>를 먼저 고른 뒤, 오른쪽에서 알맞은 <strong>뜻</strong>을 클릭해 연결해 보세요.</p>
+        </div>
+        <div class="ls-vocab-status">
+          <span id="lsVocabScore">0 / ${lesson.vocab.length} 완료</span>
+          <button type="button" class="ls-reset-btn" id="lsVocabResetBtn">초기화</button>
+        </div>
+      </div>
+
+      <div class="ls-vocab-match-grid">
+        <div class="ls-vocab-col" id="lsVocabWords">
+          ${lesson.vocab.map(v => `
+            <button type="button" class="ls-match-btn ls-word-btn" data-vid="${v.id}">${v.word}</button>
+          `).join('')}
+        </div>
+        <div class="ls-vocab-col" id="lsVocabMeanings">
+          ${shuffledMeanings.map(v => `
+            <button type="button" class="ls-match-btn ls-meaning-btn" data-vid="${v.id}">${v.meaning}</button>
+          `).join('')}
+        </div>
+      </div>
+      <div class="ls-vocab-feedback" id="lsVocabFeedback"></div>
+    </div>
+
+    <!-- TAB 2: 듣기 & 담화 추론 퀴즈 -->
+    <div class="ls-tab-panel" id="lsTabQuiz">
+      <div class="ls-panel-head">
+        <div>
+          <h3 class="ls-panel-title">1·2차 듣기 &amp; 담화 추론 퀴즈</h3>
+          <p class="ls-panel-desc">상단 오디오를 들으며 문제를 풀고 즉시 정답과 해설을 확인해 보세요.</p>
+        </div>
+      </div>
+
+      <div class="ls-quiz-list">
+        ${lesson.quizzes.map((q, qIdx) => `
+          <div class="ls-quiz-card" data-qidx="${qIdx}">
+            <span class="ls-quiz-stage">${q.stage}</span>
+            <h4 class="ls-quiz-question">${q.question}</h4>
+            <div class="ls-quiz-options">
+              ${q.options.map(opt => `
+                <button type="button" class="ls-quiz-opt-btn" data-correct="${opt.correct}">${opt.text}</button>
+              `).join('')}
+            </div>
+            <div class="ls-quiz-feedback" id="lsQuizFb${qIdx}"></div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- TAB 3: 전체 대본 & 5급 핵심 표현 -->
+    <div class="ls-tab-panel" id="lsTabTranscript">
+      <h3 class="ls-panel-title">🎯 5급 핵심 목표 표현</h3>
+      <div class="ls-expr-grid">
+        ${lesson.keyExpressions.map(ex => `
+          <div class="ls-expr-card">
+            <div class="ls-expr-pattern">${ex.pattern}</div>
+            <div class="ls-expr-meaning">${ex.meaning}</div>
+            <div class="ls-expr-example">"${ex.example}"</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <h3 class="ls-panel-title" style="margin-top: 28px;">📜 교양 대담 전체 대본 (2:32)</h3>
+      <div class="ls-transcript-list">
+        ${lesson.transcript.map(line => `
+          <div class="ls-transcript-row speaker-${line.speaker.toLowerCase()}">
+            <span class="ls-speaker-badge">${line.speaker}</span>
+            <p class="ls-speaker-text">${line.text}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- TAB 4: 6단계 수업 설계 & 원본 PDF -->
+    <div class="ls-tab-panel" id="lsTabPedagogy">
+      <h3 class="ls-panel-title">📘 6단계 듣기 수업 설계 (딕토글로스 · 의미 협상 확장)</h3>
+      <p class="ls-panel-desc" style="margin-bottom: 18px;">
+        듣기 전 · 듣는 중 · 듣기 후의 기본 3단계를 변형된 딕토글로스와 담화 추론, 의미 협상(정보차·의견차)으로 확장한 5급 수업 모델입니다.
+      </p>
+      <div class="ls-pedagogy-grid">
+        ${lesson.pedagogySteps.map(st => `
+          <div class="ls-pedagogy-card">
+            <span class="ls-pedagogy-step">${st.step}</span>
+            <h4 class="ls-pedagogy-title">${st.title}</h4>
+            <p class="ls-pedagogy-desc">${st.desc}</p>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="ls-pdf-box">
+        <div>
+          <h4>📄 원본 수업 슬라이드 &amp; 인쇄용 활동지 (16p PDF)</h4>
+          <p>교실 수업이나 포트폴리오 검토용으로 전체 슬라이드와 짝 활동 카드, 워크시트 원본을 바로 열어보실 수 있습니다.</p>
+        </div>
+        <a href="${lesson.pdfSrc}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <span>📥 원본 교안 PDF 열기</span>
+        </a>
+      </div>
+    </div>
+  `;
+
+  // 1) 배속 조절 바인딩
+  const audioEl = document.getElementById('listeningAudioPlayer');
+  modalBody.querySelectorAll('.ls-speed-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const rate = parseFloat(btn.getAttribute('data-rate')) || 1.0;
+      if (audioEl) audioEl.playbackRate = rate;
+      modalBody.querySelectorAll('.ls-speed-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // 2) 탭 전환 바인딩
+  modalBody.querySelectorAll('.ls-tab-btn').forEach(tabBtn => {
+    tabBtn.addEventListener('click', () => {
+      const targetId = tabBtn.getAttribute('data-ls-tab');
+      modalBody.querySelectorAll('.ls-tab-btn').forEach(b => b.classList.remove('active'));
+      modalBody.querySelectorAll('.ls-tab-panel').forEach(p => p.classList.remove('active'));
+      tabBtn.classList.add('active');
+      const targetPanel = document.getElementById(targetId);
+      if (targetPanel) targetPanel.classList.add('active');
+    });
+  });
+
+  // 3) 어휘 매칭 로직
+  let selectedWordId = null;
+  let matchedCount = 0;
+  const scoreEl = document.getElementById('lsVocabScore');
+  const vocabFb = document.getElementById('lsVocabFeedback');
+
+  const clearWordSelection = () => {
+    modalBody.querySelectorAll('.ls-word-btn').forEach(b => b.classList.remove('selected'));
+    selectedWordId = null;
+  };
+
+  modalBody.querySelectorAll('.ls-word-btn').forEach(wordBtn => {
+    wordBtn.addEventListener('click', () => {
+      if (wordBtn.classList.contains('matched')) return;
+      clearWordSelection();
+      wordBtn.classList.add('selected');
+      selectedWordId = wordBtn.getAttribute('data-vid');
+      if (vocabFb) {
+        vocabFb.className = 'ls-vocab-feedback';
+        vocabFb.textContent = '';
+      }
+    });
+  });
+
+  modalBody.querySelectorAll('.ls-meaning-btn').forEach(meanBtn => {
+    meanBtn.addEventListener('click', () => {
+      if (meanBtn.classList.contains('matched')) return;
+      if (!selectedWordId) {
+        if (vocabFb) {
+          vocabFb.className = 'ls-vocab-feedback warn';
+          vocabFb.textContent = '먼저 왼쪽에서 연결할 단어를 선택해 주세요!';
+        }
+        return;
+      }
+
+      const targetVid = meanBtn.getAttribute('data-vid');
+      const wordBtn = modalBody.querySelector(`.ls-word-btn[data-vid="${selectedWordId}"]`);
+
+      if (targetVid === selectedWordId) {
+        wordBtn.classList.remove('selected');
+        wordBtn.classList.add('matched');
+        meanBtn.classList.add('matched');
+        matchedCount += 1;
+        if (scoreEl) scoreEl.textContent = `${matchedCount} / ${lesson.vocab.length} 완료`;
+        if (vocabFb) {
+          vocabFb.className = 'ls-vocab-feedback ok';
+          vocabFb.textContent = matchedCount === lesson.vocab.length
+            ? '🎉 모든 어휘를 완벽하게 연결했습니다! 이제 ② 듣기 & 담화 추론 탭으로 이동해 보세요.'
+            : '✔ 정확해요! 다음 단어도 이어서 연결해 보세요.';
+        }
+        selectedWordId = null;
+      } else {
+        meanBtn.classList.add('wrong-shake');
+        setTimeout(() => meanBtn.classList.remove('wrong-shake'), 400);
+        if (vocabFb) {
+          vocabFb.className = 'ls-vocab-feedback warn';
+          vocabFb.textContent = '아쉬워요! 다시 한 번 뜻을 살펴보세요.';
+        }
+      }
+    });
+  });
+
+  const resetBtn = document.getElementById('lsVocabResetBtn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      matchedCount = 0;
+      selectedWordId = null;
+      modalBody.querySelectorAll('.ls-match-btn').forEach(b => b.classList.remove('selected', 'matched'));
+      if (scoreEl) scoreEl.textContent = `0 / ${lesson.vocab.length} 완료`;
+      if (vocabFb) {
+        vocabFb.className = 'ls-vocab-feedback';
+        vocabFb.textContent = '';
+      }
+    });
+  }
+
+  // 4) 듣기 & 담화 추론 퀴즈 채점
+  modalBody.querySelectorAll('.ls-quiz-card').forEach(card => {
+    const qIdx = parseInt(card.getAttribute('data-qidx'), 10);
+    const qData = lesson.quizzes[qIdx];
+    const fbEl = document.getElementById(`lsQuizFb${qIdx}`);
+    const btns = card.querySelectorAll('.ls-quiz-opt-btn');
+
+    btns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isCorrect = btn.getAttribute('data-correct') === 'true';
+        btns.forEach(b => b.classList.remove('is-correct', 'is-wrong'));
+
+        if (isCorrect) {
+          btn.classList.add('is-correct');
+          if (fbEl) {
+            fbEl.className = 'ls-quiz-feedback show correct';
+            fbEl.innerHTML = `<strong>✔ 정답입니다!</strong> ${qData.explanation}`;
+          }
+        } else {
+          btn.classList.add('is-wrong');
+          if (fbEl) {
+            fbEl.className = 'ls-quiz-feedback show wrong';
+            fbEl.innerHTML = `<strong>❌ 다시 생각해 보세요.</strong> 오디오를 한 번 더 듣고 단서를 찾아보세요!`;
+          }
+        }
+      });
+    });
+  });
+
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
 }
 
