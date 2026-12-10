@@ -532,7 +532,7 @@ const DAMI_DATA = {
         "개별 역할 카드 & 비밀 단서 확인",
         "실시간 팀 순위표 & 교사용 관제 도구"
       ],
-      url: "https://group-talk-notice.vercel.app/mid/#",
+      url: "https://group-talk-notice.vercel.app/",
       icon: "💬",
       status: "Live Active",
       active: true
