@@ -63,7 +63,7 @@ function initPageRouter() {
     'contact': 'page-contact'
   };
 
-  const pageTopSections = new Set(['home', 'webapps', 'philosophy', 'reviews', 'contact']);
+  const pageTopSections = new Set(['home', 'webapps', 'listening-lab', 'philosophy', 'reviews', 'contact']);
   let currentPageId = 'page-home';
 
   function syncNavActive() {
