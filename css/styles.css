@@ -3171,6 +3171,18 @@ button {
   gap: 14px;
 }
 
+.btn-pedagogy {
+  background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+  color: #FFFFFF;
+  border: 2px solid #1E293B;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+}
+
+.btn-pedagogy:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.3);
+}
+
 /* Modal Content */
 .ls-modal-header {
   margin-bottom: 20px;
@@ -3275,6 +3287,24 @@ button {
   background: var(--deep-navy);
   border-color: var(--deep-navy);
   color: #FFFFFF;
+}
+
+.ls-tab-btn.ls-tab-featured {
+  background: #FFF0ED;
+  border: 1.5px solid #FF6B57;
+  color: #D94836;
+  box-shadow: 0 4px 12px rgba(255, 107, 87, 0.16);
+}
+
+.ls-tab-btn.ls-tab-featured:hover {
+  background: #FFE4DF;
+}
+
+.ls-tab-btn.ls-tab-featured.active {
+  background: linear-gradient(135deg, #FF6B57 0%, #E04F3E 100%);
+  border-color: #E04F3E;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(255, 107, 87, 0.3);
 }
 
 .ls-tab-panel {

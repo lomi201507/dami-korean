@@ -1014,14 +1014,23 @@ function initAboutVideo() {
    ========================================================================== */
 function initListeningStudio() {
   const openBtn = document.getElementById('openListeningStudioBtn');
+  const openPedagogyBtn = document.getElementById('openListeningPedagogyBtn');
   const modal = document.getElementById('listeningModal');
   const closeBtn = document.getElementById('listeningCloseBtn');
 
-  if (!openBtn || !modal) return;
+  if (!modal) return;
 
-  openBtn.addEventListener('click', () => {
-    openListeningModal();
-  });
+  if (openBtn) {
+    openBtn.addEventListener('click', () => {
+      openListeningModal('lsTabVocab');
+    });
+  }
+
+  if (openPedagogyBtn) {
+    openPedagogyBtn.addEventListener('click', () => {
+      openListeningModal('lsTabPedagogy');
+    });
+  }
 
   if (closeBtn) {
     closeBtn.addEventListener('click', closeListeningModal);
@@ -1050,7 +1059,7 @@ function closeListeningModal() {
   document.body.style.overflow = '';
 }
 
-function openListeningModal() {
+function openListeningModal(initialTabId = 'lsTabVocab') {
   const modal = document.getElementById('listeningModal');
   const modalBody = document.getElementById('listeningModalBody');
   const lesson = DAMI_DATA.listeningLesson;
@@ -1086,14 +1095,14 @@ function openListeningModal() {
 
     <!-- 4개 학습 탭 -->
     <div class="ls-tabs" role="tablist">
-      <button type="button" class="ls-tab-btn active" data-ls-tab="lsTabVocab">① 어휘 워밍업</button>
-      <button type="button" class="ls-tab-btn" data-ls-tab="lsTabQuiz">② 듣기 &amp; 담화 추론</button>
-      <button type="button" class="ls-tab-btn" data-ls-tab="lsTabTranscript">③ 전체 대본 &amp; 표현</button>
-      <button type="button" class="ls-tab-btn" data-ls-tab="lsTabPedagogy">④ 수업 설계 &amp; PDF</button>
+      <button type="button" class="ls-tab-btn ls-tab-featured ${initialTabId === 'lsTabPedagogy' ? 'active' : ''}" data-ls-tab="lsTabPedagogy">📘 수업 설계 &amp; PDF</button>
+      <button type="button" class="ls-tab-btn ${initialTabId === 'lsTabVocab' ? 'active' : ''}" data-ls-tab="lsTabVocab">① 어휘 워밍업</button>
+      <button type="button" class="ls-tab-btn ${initialTabId === 'lsTabQuiz' ? 'active' : ''}" data-ls-tab="lsTabQuiz">② 듣기 &amp; 담화 추론</button>
+      <button type="button" class="ls-tab-btn ${initialTabId === 'lsTabTranscript' ? 'active' : ''}" data-ls-tab="lsTabTranscript">③ 전체 대본 &amp; 표현</button>
     </div>
 
     <!-- TAB 1: 어휘 워밍업 -->
-    <div class="ls-tab-panel active" id="lsTabVocab">
+    <div class="ls-tab-panel ${initialTabId === 'lsTabVocab' ? 'active' : ''}" id="lsTabVocab">
       <div class="ls-panel-head">
         <div>
           <h3 class="ls-panel-title">핵심 어휘 연결하기 (7문항)</h3>
@@ -1170,7 +1179,7 @@ function openListeningModal() {
     </div>
 
     <!-- TAB 4: 6단계 수업 설계 & 원본 PDF -->
-    <div class="ls-tab-panel" id="lsTabPedagogy">
+    <div class="ls-tab-panel ${initialTabId === 'lsTabPedagogy' ? 'active' : ''}" id="lsTabPedagogy">
       <h3 class="ls-panel-title">📘 6단계 듣기 수업 설계 (딕토글로스 · 의미 협상 확장)</h3>
       <p class="ls-panel-desc" style="margin-bottom: 18px;">
         듣기 전 · 듣는 중 · 듣기 후의 기본 3단계를 변형된 딕토글로스와 담화 추론, 의미 협상(정보차·의견차)으로 확장한 5급 수업 모델입니다.
