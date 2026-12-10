@@ -12,7 +12,7 @@ const DAMI_DATA = {
     tagline: "가장 쉬운 한국어, 가장 가까운 한국어",
     heroMain: "가장 쉬운 한국어,\n김다미 선생님과 함께",
     heroSub: "어려운 한국어는 쉽게, 배운 한국어는 실제로 사용할 수 있게.",
-    heroBadge: "Korean Educator Dami · 어학당 2,500시간+ · AI × Korean Education",
+    heroBadge: "Korean Educator Dami · 다양한 수업 경험(1~6급) · AI × Korean Education",
     aboutTitle: "안녕하세요, 한국어 선생님 김다미입니다.",
     aboutIntro: "대학교 부설 한국어 어학당에서 2,500시간 이상 외국인 학습자들을 가르쳐 온 한국어 교육 전문가입니다. 고려대 교육대학원 한국어교육 석사 과정과 글로벌 비즈니스 20년의 경험을 바탕으로, 학생들이 한국어를 어렵게 느끼지 않고 실제로 사용할 수 있도록 쉽고 재미있게 가르칩니다."
   },
