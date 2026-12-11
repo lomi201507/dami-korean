@@ -1196,11 +1196,11 @@ function openListeningModal(initialTabId = 'lsTabVocab') {
 
       <div class="ls-pdf-box">
         <div>
-          <h4>📄 원본 수업 슬라이드 &amp; 인쇄용 활동지 (16p PDF)</h4>
-          <p>교실 수업이나 포트폴리오 검토용으로 전체 슬라이드와 짝 활동 카드, 워크시트 원본을 바로 열어보실 수 있습니다.</p>
+          <h4>📄 학생용 듣기 활동지 PDF (6p)</h4>
+          <p>인쇄해서 바로 수업에 활용할 수 있는 깔끔한 6페이지 듣기 활동지(워크시트) 원본을 열어보실 수 있습니다.</p>
         </div>
         <a href="${lesson.pdfSrc}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-          <span>📥 원본 교안 PDF 열기</span>
+          <span>📥 활동지 PDF 열기</span>
         </a>
       </div>
     </div>
