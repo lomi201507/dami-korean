@@ -396,11 +396,11 @@
     }
 
     .hero-quick-features {
-      display: flex;
-      gap: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, max-content);
+      gap: 12px 14px;
       padding-top: 28px;
       border-top: 1px solid var(--border-light);
-      flex-wrap: wrap;
     }
 
     .quick-feature-item {
@@ -2994,6 +2994,10 @@
         grid-template-columns: 1fr;
       }
 
+      .hero-quick-features {
+        grid-template-columns: 1fr;
+      }
+
       .about-grid {
         grid-template-columns: 1fr;
       }
@@ -3821,6 +3825,12 @@
                 <div class="qf-icon-wrap">💯</div>
                 <div class="qf-info">
                   <span class="qf-title">학생 평가 <strong>최우수 강사</strong></span>
+                </div>
+              </div>
+              <div class="quick-feature-item">
+                <div class="qf-icon-wrap">🏅</div>
+                <div class="qf-info">
+                  <span class="qf-title"><strong>국가공인</strong> 한국어교원</span>
                 </div>
               </div>
             </div>
