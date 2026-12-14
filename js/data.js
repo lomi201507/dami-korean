@@ -10,7 +10,7 @@ const DAMI_DATA = {
     name: "DAMI KOREAN",
     title: "김다미 한국어 선생님",
     tagline: "가장 쉬운 한국어, 가장 가까운 한국어",
-    heroMain: "가장 쉬운 한국어,\n김다미 선생님과 함께",
+    heroMain: "가장 쉽고 재미있는 한국어,\n김다미 선생님과 함께",
     heroSub: "어려운 한국어는 쉽게, 배운 한국어는 실제로 사용할 수 있게.",
     heroBadge: "Korean Educator Dami · 다양한 수업 경험(1~6급) · AI × Korean Education",
     aboutTitle: "안녕하세요, 한국어 선생님 김다미입니다.",
@@ -52,7 +52,7 @@ const DAMI_DATA = {
     {
       icon: "🌐",
       tag: "Global Career",
-      title: "전) 글로벌 마케팅 20년+",
+      title: "해외 비즈니스 현장 경험을 살린 실전 한국어",
       desc: "외국계 기업 20년+ 근무 경험, 싱가포르 거주 및 비즈니스 영어 능통으로 외국인 학습자 눈높이 맞춤 설명"
     }
   ],
