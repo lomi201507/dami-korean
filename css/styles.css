@@ -2838,6 +2838,15 @@ button {
     justify-content: center;
   }
 
+  .hero-photo-tag {
+    position: static;
+    border-radius: 0;
+    box-shadow: none;
+    background: #FFFFFF;
+    padding: 12px 14px;
+    justify-content: center;
+  }
+
   .hero-quick-features {
     justify-content: center;
   }
@@ -2925,6 +2934,15 @@ button {
 
   .philosophy-grid {
     grid-template-columns: 1fr;
+  }
+
+  .hero-photo-tag {
+    position: static;
+    border-radius: 0;
+    box-shadow: none;
+    background: #FFFFFF;
+    padding: 12px 14px;
+    justify-content: center;
   }
 
   .hero-quick-features {
