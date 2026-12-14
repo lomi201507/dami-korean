@@ -597,7 +597,6 @@ function openStorybookModal(story) {
       <div class="sb-webtoon-stream">
         ${(story.cuts && story.cuts.length > 0) ? story.cuts.map((cut, cIdx) => `
           <div class="sb-webtoon-cut-box">
-            <span class="sb-cut-num">CUT #${cIdx + 1}</span>
             <img src="${cut}" alt="${story.title} 컷 ${cIdx + 1}" class="sb-webtoon-cut-img" loading="lazy">
           </div>
         `).join('') : `
