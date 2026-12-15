@@ -718,6 +718,11 @@ function renderWebApps() {
 
   container.innerHTML = DAMI_DATA.webApps.map(app => `
     <div class="webapp-card ${app.active ? 'webapp-card-active' : 'webapp-card-pending'}" id="${app.id}">
+      ${app.image ? `
+        <div class="webapp-card-thumb" ${app.active ? `onclick="openAppModal('${app.id}')" role="button" tabindex="0" aria-label="${app.title} 라이브 앱 체험하기"` : ''}>
+          <img src="${app.image}" alt="${app.title} 대표 일러스트" class="webapp-thumb-img" loading="lazy">
+        </div>
+      ` : ''}
       <div class="webapp-card-header">
         <div class="webapp-badge-group">
           <span class="webapp-badge webapp-badge-${app.badgeColor}">${app.badge}</span>

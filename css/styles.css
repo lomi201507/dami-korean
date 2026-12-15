@@ -2054,6 +2054,31 @@ button {
   opacity: 0.94;
 }
 
+.webapp-card-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  cursor: pointer;
+}
+
+.webapp-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.webapp-card:hover .webapp-thumb-img {
+  transform: scale(1.04);
+}
+
+.webapp-card-thumb + .webapp-card-header {
+  padding-top: 18px;
+}
+
 .webapp-card-header {
   padding: 24px 24px 16px;
   display: flex;

@@ -532,6 +532,7 @@ const DAMI_DATA = {
   webApps: [
     {
       id: "app-group-talk",
+      image: "assets/webapps/group_talk.jpg",
       badge: "협동 추리 롤플레잉",
       badgeColor: "coral",
       level: "중급 · 실전 의사소통",
@@ -551,6 +552,7 @@ const DAMI_DATA = {
     },
     {
       id: "app-hidden-meaning",
+      image: "assets/webapps/room_escape.jpg",
       badge: "화용 의미 추론 방탈출",
       badgeColor: "teal",
       level: "중급 3급 · 간접 화행 & 대화 함축",
@@ -571,6 +573,7 @@ const DAMI_DATA = {
     },
     {
       id: "app-extreme-parttime",
+      image: "assets/webapps/chicken_shop.jpg",
       badge: "실전 상황 추리 롤플레잉",
       badgeColor: "indigo",
       level: "중·고급 · 실전 한국 생활 & 회화",

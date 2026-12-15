@@ -2121,6 +2121,31 @@
       opacity: 0.94;
     }
 
+    .webapp-card-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--bg-secondary);
+      cursor: pointer;
+    }
+
+    .webapp-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .webapp-card:hover .webapp-thumb-img {
+      transform: scale(1.04);
+    }
+
+    .webapp-card-thumb + .webapp-card-header {
+      padding-top: 18px;
+    }
+
     .webapp-card-header {
       padding: 24px 24px 16px;
       display: flex;
@@ -5019,6 +5044,7 @@
       webApps: [
         {
           id: "app-group-talk",
+          image: "assets/webapps/group_talk.jpg",
           badge: "협동 추리 롤플레잉",
           badgeColor: "coral",
           level: "중급 · 실전 의사소통",
@@ -5038,6 +5064,7 @@
         },
         {
           id: "app-hidden-meaning",
+          image: "assets/webapps/room_escape.jpg",
           badge: "화용 의미 추론 방탈출",
           badgeColor: "teal",
           level: "중급 3급 · 간접 화행 & 대화 함축",
@@ -5058,6 +5085,7 @@
         },
         {
           id: "app-extreme-parttime",
+          image: "assets/webapps/chicken_shop.jpg",
           badge: "실전 상황 추리 롤플레잉",
           badgeColor: "indigo",
           level: "중·고급 · 실전 한국 생활 & 회화",
@@ -6212,6 +6240,11 @@
 
       container.innerHTML = DAMI_DATA.webApps.map(app => `
     <div class="webapp-card ${app.active ? 'webapp-card-active' : 'webapp-card-pending'}" id="${app.id}">
+      ${app.image ? `
+        <div class="webapp-card-thumb" ${app.active ? `onclick="openAppModal('${app.id}')" role="button" tabindex="0" aria-label="${app.title} 라이브 앱 체험하기"` : ''}>
+          <img src="${app.image}" alt="${app.title} 대표 일러스트" class="webapp-thumb-img" loading="lazy">
+        </div>
+      ` : ''}
       <div class="webapp-card-header">
         <div class="webapp-badge-group">
           <span class="webapp-badge webapp-badge-${app.badgeColor}">${app.badge}</span>
