@@ -3207,22 +3207,50 @@
     }
 
     .listening-showcase-card {
-      max-width: 900px;
+      max-width: 1020px;
       margin: 0 auto;
       background: #FFFFFF;
       border-radius: 24px;
-      padding: 38px 40px;
+      padding: 36px 38px;
       border: 1.5px solid rgba(255, 107, 87, 0.22);
       box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
-      text-align: center;
+      text-align: left;
+    }
+
+    .ls-showcase-layout {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .ls-showcase-media {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid #EFE6DF;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .ls-showcase-media:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(232, 122, 93, 0.22);
+    }
+
+    .ls-showcase-cover {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     .ls-showcase-badges {
       display: flex;
-      justify-content: center;
+      justify-content: flex-start;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .ls-badge {
@@ -3248,27 +3276,26 @@
     }
 
     .ls-showcase-title {
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       font-weight: 800;
       color: var(--deep-navy);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       line-height: 1.35;
     }
 
     .ls-showcase-desc {
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--text-body);
       line-height: 1.7;
-      max-width: 720px;
-      margin: 0 auto 22px;
+      margin: 0 0 20px;
     }
 
     .ls-showcase-chips {
       display: flex;
-      justify-content: center;
+      justify-content: flex-start;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 28px;
+      gap: 8px;
+      margin-bottom: 24px;
     }
 
     .ls-chip {
@@ -3283,9 +3310,31 @@
 
     .ls-showcase-actions {
       display: flex;
-      justify-content: center;
+      justify-content: flex-start;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .listening-showcase-card {
+        text-align: center;
+      }
+
+      .ls-showcase-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .ls-showcase-media {
+        max-width: 340px;
+        margin: 0 auto;
+      }
+
+      .ls-showcase-badges,
+      .ls-showcase-chips,
+      .ls-showcase-actions {
+        justify-content: center;
+      }
     }
 
     .btn-pedagogy {
@@ -4032,33 +4081,40 @@
           </div>
 
           <div class="listening-showcase-card" id="listeningShowcaseCard">
-            <div class="ls-showcase-badges">
-              <span class="ls-badge ls-badge-coral">🎧 2:32 원어민 대담 오디오</span>
-              <span class="ls-badge ls-badge-navy">🎓 5급 고급 · 담화 추론</span>
-              <span class="ls-badge ls-badge-teal">📘 6단계 교수 설계</span>
-            </div>
-            <h3 class="ls-showcase-title">공부의 신, 조선 시대 왕세자 — 그들은 어떻게 공부했을까?</h3>
-            <p class="ls-showcase-desc">
-              왕세자의 하루 일과(동궁·법강·야대)와 엄격한 구술 평가(회강)를 다룬 교양 대담을 듣고, 어휘 워밍업부터 1·2차 듣기, 딕토글로스, 표현의 속뜻 추론, 의미 협상 토론까지 이어지는 고품격
-              듣기 활동지입니다.
-            </p>
-            <div class="ls-showcase-chips">
-              <span class="ls-chip">✔ 핵심 어휘 7선 매칭</span>
-              <span class="ls-chip">✔ 1·2차 듣기 &amp; 담화 추론 퀴즈</span>
-              <span class="ls-chip">✔ 전체 대본 &amp; 5급 표현</span>
-              <span class="ls-chip">✔ 6p 활동지 PDF</span>
-            </div>
-            <div class="ls-showcase-actions">
-              <button type="button" class="btn btn-pedagogy" id="openListeningPedagogyBtn">
-                <span>📘 수업 설계 &amp; PDF 먼저 보기</span>
-              </button>
-              <button type="button" class="btn btn-primary" id="openListeningStudioBtn">
-                <span>🎧 오디오 &amp; 문제 체험하기</span>
-              </button>
-              <a href="assets/lessons/crown_prince_listening_pack.pdf" target="_blank" rel="noopener noreferrer"
-                class="btn btn-secondary">
-                <span>📄 활동지 PDF 바로 열기</span>
-              </a>
+            <div class="ls-showcase-layout">
+              <div class="ls-showcase-media" role="button" tabindex="0" aria-label="오디오 &amp; 문제 체험하기 열기" onclick="openListeningModal('lsTabVocab')">
+                <img src="assets/lessons/crown_prince_cover.jpg" alt="공부의 신, 조선 시대 왕세자 — 그들은 어떻게 공부했을까?" class="ls-showcase-cover" loading="lazy">
+              </div>
+              <div class="ls-showcase-content">
+                <div class="ls-showcase-badges">
+                  <span class="ls-badge ls-badge-coral">🎧 2:32 원어민 대담 오디오</span>
+                  <span class="ls-badge ls-badge-navy">🎓 5급 고급 · 담화 추론</span>
+                  <span class="ls-badge ls-badge-teal">📘 6단계 교수 설계</span>
+                </div>
+                <h3 class="ls-showcase-title">공부의 신, 조선 시대 왕세자 — 그들은 어떻게 공부했을까?</h3>
+                <p class="ls-showcase-desc">
+                  왕세자의 하루 일과(동궁·법강·야대)와 엄격한 구술 평가(회강)를 다룬 교양 대담을 듣고, 어휘 워밍업부터 1·2차 듣기, 딕토글로스, 표현의 속뜻 추론, 의미 협상 토론까지 이어지는 고품격
+                  듣기 활동지입니다.
+                </p>
+                <div class="ls-showcase-chips">
+                  <span class="ls-chip">✔ 핵심 어휘 7선 매칭</span>
+                  <span class="ls-chip">✔ 1·2차 듣기 &amp; 담화 추론 퀴즈</span>
+                  <span class="ls-chip">✔ 전체 대본 &amp; 5급 표현</span>
+                  <span class="ls-chip">✔ 6p 활동지 PDF</span>
+                </div>
+                <div class="ls-showcase-actions">
+                  <button type="button" class="btn btn-pedagogy" id="openListeningPedagogyBtn">
+                    <span>📘 수업 설계 &amp; PDF 먼저 보기</span>
+                  </button>
+                  <button type="button" class="btn btn-primary" id="openListeningStudioBtn">
+                    <span>🎧 오디오 &amp; 문제 체험하기</span>
+                  </button>
+                  <a href="assets/lessons/crown_prince_listening_pack.pdf" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-secondary">
+                    <span>📄 활동지 PDF 바로 열기</span>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
